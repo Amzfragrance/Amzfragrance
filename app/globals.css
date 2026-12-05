@@ -1,0 +1,131 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+}
+
+html,
+body {
+  overflow-x: clip;
+  scroll-behavior: smooth;
+  background-color: #ffffff;
+  color: #111115;
+}
+
+/* Luxury Flash / Shimmer Skeleton Effect */
+@keyframes amzShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.amz-shimmer {
+  background: linear-gradient(
+    90deg,
+    #f3f1ec 0%,
+    #e9e2d2 45%,
+    #f3f1ec 90%
+  );
+  background-size: 200% 100%;
+  animation: amzShimmer 1.35s ease-in-out infinite;
+}
+
+.amz-shimmer-dark {
+  background: linear-gradient(
+    90deg,
+    #18181d 0%,
+    #29241b 45%,
+    #18181d 90%
+  );
+  background-size: 200% 100%;
+  animation: amzShimmer 1.35s ease-in-out infinite;
+}
+
+/* Continuous Smooth Marquee for Categories & Trust Logos */
+@keyframes amzMarquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.amz-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: amzMarquee var(--marquee-duration, 32s) linear infinite;
+  will-change: transform;
+}
+
+.amz-marquee-wrap:hover .amz-marquee-track,
+.amz-marquee-wrap:active .amz-marquee-track,
+.amz-marquee-wrap:focus-within .amz-marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .amz-marquee-track {
+    animation: none;
+  }
+  .amz-shimmer,
+  .amz-shimmer-dark {
+    animation: none;
+  }
+}
+
+@keyframes fadeInToast {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 10px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeInToast 0.2s ease-out forwards;
+}
+
+/* Hide scrollbars cleanly where horizontal touch scroll is used */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Pristine White Print Invoice Styling */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  #printable-invoice {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+}

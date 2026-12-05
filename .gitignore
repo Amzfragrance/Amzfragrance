@@ -1,0 +1,23 @@
+# Dependencies
+/node_modules
+/.pnp
+.pnp.js
+
+# Next.js
+/.next/
+/out/
+
+# Debug & OS
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Environment Variables (NEVER commit secrets)
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Wrangler
+/.wrangler/
